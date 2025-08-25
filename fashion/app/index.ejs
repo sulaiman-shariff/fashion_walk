@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Walk - AI Background & Video Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="Generate complementary AI backgrounds and videos for fashion images with advanced theme customization">
+</head>
+<body>
+    <!-- Dark mode toggle -->
+    <div class="theme-toggle">
+        <span>Dark Mode</span>
+        <label class="toggle-switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="toggle-slider"></span>
+        </label>
+    </div>
+    
+    <!-- Feature highlights section -->
+    <div class="features">
+        <div class="feature-item">
+            <i class="fas fa-wand-magic-sparkles"></i>
+            <h3>AI-Powered</h3>
+            <p>Generate unique backgrounds using advanced AI models that understand your image's context</p>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-paint-brush"></i>
+            <h3>Theme Control</h3>
+            <p>Customize backgrounds with specific themes or use preset options for quick styling</p>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-video"></i>
+            <h3>Video Generation</h3>
+            <p>Create looping cinematic videos matching your backgrounds with perfect camera movements</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="upload-container">
+            <h1>Upload an Image</h1>
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <input type="file" id="imageInput" accept="image/*" />
+                <p>Drag & drop your image here or click to select one</p>
+            </div>
+            
+            <!-- Theme Input Section with presets -->
+            <div class="theme-selection">
+                <label for="themeInput">Enter a Theme or Select a Preset:</label>
+                <input type="text" id="themeInput" placeholder="Enter theme (e.g. Nature, Space)">
+                
+                <div class="theme-presets">
+                    <span class="theme-preset" data-theme="Nature">Nature</span>
+                    <span class="theme-preset" data-theme="Urban">Urban</span>
+                    <span class="theme-preset" data-theme="Abstract">Abstract</span>
+                    <span class="theme-preset" data-theme="Vintage">Vintage</span>
+                    <span class="theme-preset" data-theme="Futuristic">Futuristic</span>
+                    <span class="theme-preset" data-theme="Minimalist">Minimalist</span>
+                </div>
+            </div>
+            
+            <!-- Video Generation Option -->
+            <div class="video-option">
+                <label class="video-checkbox-container">
+                    <input type="checkbox" id="generateVideoCheckbox">
+                    <span class="checkmark"></span>
+                    Generate matching video (takes longer)
+                </label>
+            </div>
+            
+            <button id="uploadButton" class="btn-primary">Generate Background</button>
+            <p id="statusMessage" class="status-message"></p>
+            <div id="loadingIndicator" class="loading-indicator" style="display: none;">Processing... Please wait.</div>
+
+            <!-- Image preview container -->
+            <div id="imagePreviewContainer" class="image-preview-container" style="display: none;">
+                <h2>Uploaded Image</h2>
+                <img id="uploadedImage" src="" alt="Uploaded Image" class="uploaded-image">
+            </div>
+        </div>
+        <div class="image-display-container">
+            <h2>Generated Backgrounds</h2>
+            <div id="loadingSpinner" class="loading-spinner"></div>
+            
+            <!-- Single image display (fallback) -->
+            <img id="processedImage" src="" alt="Generated Background" class="processed-image">
+            
+            <!-- Multiple images gallery -->
+            <div id="generatedImagesContainer" style="display: none;">
+                <div id="imageGallery" class="image-gallery"></div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="downloadBtn" class="download-btn">
+                    <i class="fas fa-download"></i> Download Background
+                </button>
+            </div>
+            
+            <!-- Video Container -->
+            <div id="videoContainer" class="video-container" style="display: none;">
+                <h3>Generated Video</h3>
+                <div id="videoLoadingSpinner" class="loading-spinner"></div>
+                <video id="generatedVideo" controls loop class="generated-video">
+                    Your browser does not support the video tag.
+                </video>
+                <p id="videoConcepts" class="video-concepts"></p>
+                <button id="downloadVideoBtn" class="download-btn video-download-btn">
+                    <i class="fas fa-download"></i> Download Video
+                </button>
+            </div>
+            
+            <div id="comparisonView" class="comparison-view">
+                <h3>Before & After</h3>
+                <div class="comparison-images">
+                    <div class="image-container">
+                        <img id="comparisonOriginal" src="" alt="Original Image">
+                        <p>Original</p>
+                    </div>
+                    <div class="image-container">
+                        <img id="comparisonGenerated" src="" alt="Generated Background">
+                        <p>Generated Background</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Fashion Walk - AI Background & Video Generator &copy; 2025 | Powered by Stable Diffusion, Gemini & Luma</p>
+    </footer>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>
